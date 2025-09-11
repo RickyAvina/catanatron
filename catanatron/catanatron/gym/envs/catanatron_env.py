@@ -207,7 +207,8 @@ class CatanatronEnv(gym.Env):
             return observation, self.invalid_action_reward, terminated, truncated, info
 
         self.game.execute(catan_action)
-        self._advance_until_p0_decision()
+        # For self play, we just execute 
+        # self._advance_until_p0_decision()
 
         observation = self._get_observation()
         info = dict(valid_actions=self.get_valid_actions())
